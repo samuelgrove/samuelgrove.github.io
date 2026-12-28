@@ -1,0 +1,241 @@
+/* ---- core: layout mechanics shared by every look (year strip, cards, expand). Look styles come after. ---- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+.park { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.me { display: block; object-fit: cover; }
+.logo { flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btns a { text-decoration: none; text-align: center; }
+.board ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.board li { display: grid; min-width: 0; }
+.stg small { display: block; }
+.xp { display: grid; }
+.xp article { min-width: 0; }
+.co span { display: block; }
+.proj-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.proj-head h2 { margin: 0; }
+.ctl { display: flex; gap: 6px; }
+.ctl button { cursor: pointer; }
+.yrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.yrs button { cursor: pointer; }
+.ytrack { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain; transition: height .35s ease; }
+.ytrack::-webkit-scrollbar { display: none; }
+.yr { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.pj { min-width: 0; }
+.pj.can { cursor: pointer; }
+.pj img, .ph { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.ph { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pj p { margin: 0; }
+.pj .more { display: none; }
+.pj.open .more { display: block; }
+.pj dl { margin: 0; }
+.pj dd { margin: 2px 0 0; }
+.tog { cursor: pointer; }
+.pj.wide img { aspect-ratio: 4 / 5; object-position: center 30%; }
+.edu p { margin: 0 0 4px; }
+.wall ul { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 720px) {
+  .board ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yr[data-n="2"], .yr[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yr[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yr[data-n="1"] .pj { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 18px; }
+  .yr[data-n="1"] .pj img, .yr[data-n="1"] .pj .ph { grid-row: 1 / span 6; margin: 0; }
+  .yr .pj.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .pj.wide img { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ytrack { transition: none; scroll-behavior: auto; } }
+
+/* Look C, "Feature story": reads like a magazine profile. Newsreader serif for names and headings, Public Sans for
+   everything else, white page, deep navy ink, one warm accent for numbers. The Honda quote gets real room. */
+:root { --bg: #fff; --ink: #14213d; --text: #2a3142; --dim: #6b7280; --rule: #e5e7eb; --acc: #c2410c; --soft: #f5f5f4;
+  --serif: "Newsreader", Georgia, serif; --sans: "Public Sans", system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+a { color: var(--ink); }
+h2 { font: 500 32px/1.1 var(--serif); color: var(--ink); margin: 0 0 20px; }
+.park { max-width: 980px; }
+.park > section { margin-top: 64px; }
+
+.tent { padding: 24px 0 8px; }
+.tent-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.brand { margin-bottom: 28px; }
+.logo { width: 40px; height: 40px; }
+.lbl { margin: 0; font-size: 13px; line-height: 1.3; color: var(--dim); }
+.me { width: 100%; max-width: 260px; aspect-ratio: 1; height: auto; border-radius: 2px; margin-bottom: 20px; }
+h1 { font: 500 clamp(52px, 15vw, 104px)/.95 var(--serif); color: var(--ink); letter-spacing: -0.02em; margin: 0; }
+.window { margin: 10px 0 0; font: italic 400 24px/1.3 var(--serif); color: var(--ink); }
+.intro { margin: 14px 0 0; max-width: 46ch; font-size: 17px; }
+.btns { margin-top: 24px; }
+.btns a { padding: 11px 20px; border: 1px solid var(--ink); color: var(--ink); font-weight: 600; font-size: 15px; }
+.btns a:first-child { background: var(--ink); color: #fff; }
+
+.board { margin-top: 40px !important; padding: 20px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.board li { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.t { font: 500 32px/1 var(--serif); color: var(--acc); }
+.stg { font-weight: 600; color: var(--ink); }
+.stg small { font-weight: 400; font-size: 14px; color: var(--dim); }
+
+.xp { gap: 32px 40px; }
+.xp h3 { font: 600 22px/1.25 var(--serif); color: var(--ink); margin: 0; }
+.co { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.co span { font-weight: 400; font-size: 14px; color: var(--dim); }
+.num { margin: 12px 0 0; font-size: 15px; }
+.num b { color: var(--acc); }
+.xp ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; }
+.xp li { margin-top: 5px; }
+.xp blockquote { margin: 20px 0 0; font: italic 400 24px/1.3 var(--serif); color: var(--ink); }
+.xp cite { display: block; margin-top: 8px; font: normal 14px var(--sans); color: var(--dim); }
+
+.proj-head { margin-bottom: 16px; }
+.ctl button { width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font: 20px/1 var(--sans); }
+.yrs { margin-bottom: 10px; gap: 16px; grid-template-columns: repeat(4, max-content); }
+.yrs button { background: none; border: 0; padding: 4px 0; font: 500 26px/1 var(--serif); color: #b8bcc4; }
+.yrs button[aria-selected="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.hint { margin: 0 0 16px; font-size: 14px; color: var(--dim); }
+.yr { gap: 32px 24px; }
+.pj img, .ph { margin-bottom: 12px; background: var(--soft); }
+.ph b { font: 500 44px var(--serif); color: var(--ink); }
+.ph span { font-size: 14px; color: var(--dim); }
+.meta { font-size: 13px; color: var(--dim); }
+.pj h3 { font: 600 22px/1.2 var(--serif); color: var(--ink); margin: 2px 0 6px; }
+.pj .stat { font-size: 15px; margin-bottom: 4px; }
+.pj .stat b { color: var(--acc); }
+.pj .sum { font-size: 15px; }
+.pj .more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.pj dt { font-weight: 700; font-size: 14px; color: var(--ink); margin-top: 10px; }
+.pj dt:first-child { margin-top: 0; }
+.pj dd { font-size: 15px; }
+.tog { margin-top: 10px; padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink); font: 600 14px var(--sans); }
+.pj.wide h3 { font-size: 34px; }
+
+.school b { display: block; font: 600 22px var(--serif); color: var(--ink); }
+.school i { font-style: normal; color: var(--dim); font-size: 14px; }
+.sub { margin-top: 16px !important; font-weight: 700; font-size: 14px; color: var(--ink); }
+.edu p { font-size: 15px; max-width: 68ch; }
+.wall ul { display: flex; flex-wrap: wrap; column-gap: .35em; font-size: 16px; line-height: 1.8; }
+.wall li:not(:last-child)::after { content: ","; }
+footer { margin-top: 64px; padding: 28px 0 44px; border-top: 2px solid var(--ink); font-size: 14px; color: var(--dim); }
+
+@media (min-width: 720px) {
+  .tent { padding-top: 40px; }
+  .tent-body { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-items: end; }
+  .brand { grid-column: 1 / -1; }
+  .me { grid-column: 2; grid-row: 2 / span 5; margin: 0; }
+  .board li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .t { font-size: 48px; }
+  .xp article:has(blockquote) { grid-row: span 1; }
+}
+
+/* ---- v11 polish (look C as the full site) ---- */
+/* Phone hero: name first, portrait beside it, so the name and buttons land on the first screen. */
+.tent-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+.brand { grid-column: 1 / -1; }
+.me { grid-column: 2; grid-row: 2; align-self: start; width: 108px; height: 108px; max-width: none; margin: 8px 0 0; }
+h1 { grid-column: 1; grid-row: 2; font-size: clamp(52px, 15vw, 104px); }
+.window, .intro, .btns { grid-column: 1 / -1; }
+.btns a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Sections: a thin rule over each heading, like a magazine's section break. */
+.park > section:not(.board) { border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 56px; }
+.board { margin-top: 32px !important; }
+
+/* Experience: a little air between jobs on phones; the quote gets a hairline lead-in. */
+.xp article + article { padding-top: 0; }
+.xp blockquote { padding-top: 14px; border-top: 1px solid var(--rule); }
+.xp blockquote::before { content: none; }
+
+/* Projects strip */
+.proj-head { align-items: flex-end; }
+.yrs { overflow-x: auto; scrollbar-width: none; }
+.yrs button { padding: 6px 0 10px; transition: color .15s; }
+.yrs button:hover { color: var(--ink); }
+.ctl button:hover { background: var(--ink); color: #fff; }
+.ctl button:disabled { opacity: .35; }
+.pj.wide img { aspect-ratio: 1; object-position: center 28%; }
+.pj img, .ph { border-radius: 2px; }
+.ph { border: 1px solid var(--rule); background: #fafaf9; }
+.ph b { font-size: 52px; line-height: 1; }
+.ph span { margin-top: 6px; }
+.pj.can:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pj .stat { line-height: 1.45; }
+
+/* Open card: detail reads as a short list, the button stays where the thumb is. */
+.pj .more { border-top: 1px solid var(--rule); }
+.pj dt { font: 600 17px/1.3 var(--serif); margin-top: 14px; }
+.pj dd { margin-top: 2px; line-height: 1.55; }
+.tog { margin-top: 14px; min-height: 32px; }
+.tog::after { content: " +"; }
+.pj.open .tog::after { content: " \2013"; }
+
+/* Focus you can see, for keyboard users. */
+a:focus-visible, button:focus-visible, .ytrack:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+/* Footer: closes the story with his name in the serif. */
+footer { font-size: 15px; }
+footer::first-line { font: 500 20px/1.4 var(--serif); color: var(--ink); }
+
+@media (min-width: 720px) {
+  .tent-body { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; }
+  .me { grid-row: 2 / span 5; width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+  .park > section:not(.board) { padding-top: 40px; margin-top: 72px; }
+  .pj.wide { align-items: center; }
+  .pj.wide img { aspect-ratio: 4 / 5; }
+  .yr .pj.wide { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); column-gap: 40px; }
+  .pj.wide .txt { max-width: 520px; }
+  .pj.wide .sum { font-size: 17px; }
+}
+.board { border-bottom: 0; padding-bottom: 0; }
+footer::first-line { font-size: 18px; }
+@media (min-width: 720px) {
+  .tent-body { align-items: start; }
+  h1 { grid-row: 2; }
+  .window { grid-column: 1; grid-row: 3; }
+  .intro { grid-column: 1; grid-row: 4; }
+  .btns { grid-column: 1; grid-row: 5; }
+  .me { grid-row: 2 / span 4; align-self: center; }
+}
+@media (min-width: 720px) { .yr .pj.wide { align-items: center; } }
+
+/* v12: Solar car logo fills the photo slot as a background, so the panel sizes like the Startup one. */
+.ph.solar { background: #fafaf9 url(solar_logo.png) center / 78% auto no-repeat; }
+
+/* v15: About section, set like the intro but with room to read. */
+.about p { font-size: 17px; line-height: 1.6; max-width: 62ch; margin: 0 0 12px; }
+
+/* v16: sleeping fox logo (d2). 56 px so the face and tear stripes read. */
+.logo { width: 56px; height: 56px; }
+
+/* fox sprint v1: hover/tap the logo (and once on load). Rest state is the d2 logo. */
+.logo { overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.logo .fx-wake, .logo .fx-run { opacity: 0; }
+.logo.go .fx-sleep { animation: fx-sleep 2.0s step-end both; }
+.logo.go .fx-wake  { animation: fx-wake  2.0s step-end both; }
+.logo.go .fx-run   { animation: fx-run   2.0s step-end both; }
+.logo.go .fx-pos   { animation: fx-pos   2.0s linear both; }
+.logo.go .fx-flip  { animation: fx-flip  2.0s step-end both; }
+.logo .fx-r { opacity: 0; }
+.logo.go .fx-r { animation: fx-gal .28s step-end infinite; }
+.logo.go .fx-r2 { animation-delay: -.21s; }
+.logo.go .fx-r3 { animation-delay: -.14s; }
+.logo.go .fx-r4 { animation-delay: -.07s; }
+@keyframes fx-gal   { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes fx-sleep { 0% { opacity: 1; } 3%, 94.99% { opacity: 0; } 95%, 100% { opacity: 1; } }
+@keyframes fx-wake  { 0% { opacity: 0; } 3% { opacity: 1; } 13%, 87.99% { opacity: 0; } 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes fx-run   { 0% { opacity: 0; } 13% { opacity: 1; } 88%, 100% { opacity: 0; } }
+/* x/y in logo units (100 = logo width). Hop down under the row, run right, run back, hop up. */
+@keyframes fx-pos {
+  0%, 13% { transform: translate(20px, 30px) scale(.6); animation-timing-function: cubic-bezier(.3,0,.6,1); }
+  19%     { transform: translate(48px, 83px) scale(.6); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  50%     { transform: translate(var(--fx-run, 380px), 83px) scale(.6); animation-timing-function: cubic-bezier(.35,0,.25,1); }
+  82%     { transform: translate(48px, 83px) scale(.6); animation-timing-function: cubic-bezier(.4,0,.7,1); }
+  88%, 100% { transform: translate(20px, 30px) scale(.6); }
+}
+@keyframes fx-flip  { 0% { transform: translate(0, 0) scale(1, 1); } 50% { transform: translate(100px, 0) scale(-1, 1); } 82%, 100% { transform: translate(0, 0) scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo.go * { animation: none !important; }
+  .logo .fx-sleep { opacity: 1 !important; }
+}

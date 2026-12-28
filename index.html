@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam Grove | Mechanical Engineer</title>
+  <meta name="description" content="Sam Grove, Mechanical Engineering at the University of Cincinnati. Vehicle dynamics, suspension, brakes and powertrain testing.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="park">
+  <header class="tent">
+    <div class="tent-body">
+      <img class="me" src="sam.jpg" alt="Sam Grove" width="400" height="400">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Fennec fox logo">
+<g class="fx-sleep"><g fill="none" stroke="#0b0b0c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55.2,46.7 C61.2,34.7 77,29 87,37 C96,45 97,62 90,74"/>
+<path d="M90,74 C83,86 64,92 44,92 C32,92 18,90 12,86.5 C9.5,84.5 11,81 15,81.5 C30,83.5 52,84 70,80"/>
+<path fill="#0b0b0c" d="M12,86.5 C9.5,84.5 11,81 15,81.5 C17,81.8 19,82 21,82.2 C20.5,84.5 20.3,86.6 20.5,88.6 C16.8,88 14,87.4 12,86.5Z"/>
+<g transform="rotate(-16 36 58)"><g transform="translate(36 56) scale(0.6) translate(-50 -50)" stroke-width="6.00"><path d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path d="M32.5,62.5 Q38.5,68 44.5,62.5 M 67.5,62.5 Q 61.5,68 55.5,62.5"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+</g></g>
+<g class="fx-wake"><g fill="none" stroke="#0b0b0c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55.2,46.7 C61.2,34.7 77,29 87,37 C96,45 97,62 90,74"/>
+<path d="M90,74 C83,86 64,92 44,92 C32,92 18,90 12,86.5 C9.5,84.5 11,81 15,81.5 C30,83.5 52,84 70,80"/>
+<path fill="#0b0b0c" d="M12,86.5 C9.5,84.5 11,81 15,81.5 C17,81.8 19,82 21,82.2 C20.5,84.5 20.3,86.6 20.5,88.6 C16.8,88 14,87.4 12,86.5Z"/>
+<g transform="rotate(-16 36 58)"><g transform="translate(36 56) scale(0.6) translate(-50 -50)" stroke-width="6.00"><path d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path transform="translate(38 63) rotate(10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/><path transform="translate(62 63) rotate(-10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+</g></g>
+<g class="fx-run"><g class="fx-pos"><g class="fx-flip"><g fill="none" stroke="#0b0b0c" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round">
+<g class="fx-r fx-r1" transform="translate(0 -3)"><path d="M60,61 Q68,67 79,69 M64,60 Q72,66 82,66 M33,62 Q25,68 15,69 M29,61 Q21,67 11,66"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M24,49 C12,47 4,39 3,29 C2.5,24 7,22 10,25 C14,33 21,39 31,43Z"/>
+<path fill="#0b0b0c" stroke="none" d="M3,29 C2.5,24 7,22 10,25 C11.4,27 12.8,29 14.4,31 C11.8,32.6 8.4,33.4 3.6,33.2 C3.2,31.8 3,30.4 3,29Z"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M22,50 C28,41 50,40 62,43 C71,46 74,57 66,62.5 C56,67 36,67 26,63.5 C19,61 18,54 22,50Z"/><g transform="translate(70 34) rotate(6) scale(0.5) translate(-50 -50)" stroke-width="12.00"><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path transform="translate(38 63) rotate(10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/><path transform="translate(62 63) rotate(-10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+<g class="fx-r fx-r2" transform="translate(0 0)"><path d="M60,61 Q63,72 64,82 M64,60 Q69,70 75,77 M33,62 Q28,70 22,76 M29,61 Q26,71 25,81"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M24,49 C12,47 4,39 3,29 C2.5,24 7,22 10,25 C14,33 21,39 31,43Z"/>
+<path fill="#0b0b0c" stroke="none" d="M3,29 C2.5,24 7,22 10,25 C11.4,27 12.8,29 14.4,31 C11.8,32.6 8.4,33.4 3.6,33.2 C3.2,31.8 3,30.4 3,29Z"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M22,50 C28,41 50,40 62,43 C71,46 74,57 66,62.5 C56,67 36,67 26,63.5 C19,61 18,54 22,50Z"/><g transform="translate(70 34) rotate(6) scale(0.5) translate(-50 -50)" stroke-width="12.00"><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path transform="translate(38 63) rotate(10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/><path transform="translate(62 63) rotate(-10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+<g class="fx-r fx-r3" transform="translate(0 1)"><path d="M60,61 Q56,71 50,79 M64,60 Q61,70 56,77 M33,62 Q40,71 47,78 M29,61 Q35,72 42,81"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M24,49 C12,47 4,39 3,29 C2.5,24 7,22 10,25 C14,33 21,39 31,43Z"/>
+<path fill="#0b0b0c" stroke="none" d="M3,29 C2.5,24 7,22 10,25 C11.4,27 12.8,29 14.4,31 C11.8,32.6 8.4,33.4 3.6,33.2 C3.2,31.8 3,30.4 3,29Z"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M22,50 C28,41 50,40 62,43 C71,46 74,57 66,62.5 C56,67 36,67 26,63.5 C19,61 18,54 22,50Z"/><g transform="translate(70 34) rotate(6) scale(0.5) translate(-50 -50)" stroke-width="12.00"><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path transform="translate(38 63) rotate(10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/><path transform="translate(62 63) rotate(-10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+<g class="fx-r fx-r4" transform="translate(0 0)"><path d="M60,61 Q67,67 73,71 M64,60 Q70,65 76,69 M33,62 Q33,72 33,82 M29,61 Q25,70 20,79"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M24,49 C12,47 4,39 3,29 C2.5,24 7,22 10,25 C14,33 21,39 31,43Z"/>
+<path fill="#0b0b0c" stroke="none" d="M3,29 C2.5,24 7,22 10,25 C11.4,27 12.8,29 14.4,31 C11.8,32.6 8.4,33.4 3.6,33.2 C3.2,31.8 3,30.4 3,29Z"/><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M22,50 C28,41 50,40 62,43 C71,46 74,57 66,62.5 C56,67 36,67 26,63.5 C19,61 18,54 22,50Z"/><g transform="translate(70 34) rotate(6) scale(0.5) translate(-50 -50)" stroke-width="12.00"><path style="fill:var(--fx-bg, var(--bg, #fff))" d="M50,86.5 C42,86.5 33,78 25.5,69.5 Q23,67.5 18.5,67 C20,62 23,58 27,55 C17,47 9,33 7.5,19 C7,14 10,11.5 14.5,13 C27,18 38,27 44.5,38 Q50,36 55.5,38 C62,27 73,18 85.5,13 C90,11.5 93,14 92.5,19 C91,33 83,47 73,55 C77,58 80,62 81.5,67 Q77,67.5 74.5,69.5 C67,78 58,86.5 50,86.5Z"/>
+<path transform="translate(38 63) rotate(10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/><path transform="translate(62 63) rotate(-10)" fill="#0b0b0c" stroke="none" fill-rule="evenodd" d="M-7.0,0 a7.0,6.2 0 1,0 14.0,0 a7.0,6.2 0 1,0 -14.0,0Z M-0.27,-1.86 a2.23,2.23 0 1,0 4.46,0 a2.23,2.23 0 1,0 -4.46,0Z"/>
+<path fill="#0b0b0c" stroke="none" d="M42.4,63.8 C45.6,68 47.6,72.6 48.6,78.4 L46,78.6 C44.6,73.4 42,69.2 38.6,66Z M 57.6,63.8 C 54.4,68 52.4,72.6 51.4,78.4 L 54,78.6 C 55.4,73.4 58,69.2 61.4,66 Z"/>
+<path fill="#0b0b0c" stroke="#0b0b0c" stroke-width="1" stroke-linejoin="round" d="M45.00,78.60 C47.00,76.40 53.00,76.40 55.00,78.60 C53.75,81.40 51.50,82.60 50.00,82.60 C48.50,82.60 46.25,81.40 45.00,78.60Z"/></g></g>
+</g></g></g></g>
+</svg>
+        <p class="lbl">Mechanical Engineering<br>Univ. of Cincinnati, May 2027</p>
+      </div>
+      <h1>Sam Grove</h1>
+      <p class="window">Vehicle dynamics + test engineer</p>
+      <p class="intro">Three co-ops in vehicle testing (Honda twice, Mercedes-Benz once) and suspension lead on our Baja SAE car.</p>
+      <nav class="btns">
+        <a href="resume.pdf">Resume</a>
+        <a href="mailto:samgrove003@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/samuelgrove">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AT A GLANCE: 3 big numbers from work. -->
+  <section class="board" aria-label="At a glance">
+    <ol>
+      <li><b class="t">16x</b><span class="stg">Faster emissions data<small>Mercedes-Benz: 8 hr down to 30 min</small></span></li>
+      <li><b class="t">1 mo</b><span class="stg">Early brake sign-off<small>Honda: new front caliper</small></span></li>
+      <li><b class="t">4 hr</b><span class="stg">Saved every week<small>Honda: VBA test data tool</small></span></li>
+    </ol>
+  </section>
+
+  <!-- EXPERIENCE: one block per job, newest first. -->
+  <!-- ABOUT: in Sam's words, from his cover letters. -->
+  <section class="bay" id="about">
+    <h2>About</h2>
+    <div class="about">
+      <p>I've been a car person for as long as I can remember, and motorsport is where that turned into engineering. I earned my C Class license and open track time at TRC, and the track is still the best proving ground I know: every part gets pushed to its limit.</p>
+      <p>At Honda I tuned the Passport's suspension and tested brakes for the Pilot, which taught me how to turn test data into how a car actually feels. The work I'm proudest of is the tools: a VBA tool at Honda and a Python tool at Mercedes-Benz that took hours of manual data work off the team. I like finding the slow part of a process and fixing it.</p>
+      <p>Now I lead the suspension on our Baja SAE car while I finish my degree.</p>
+    </div>
+  </section>
+
+  <section class="bay" id="experience">
+    <h2>Experience</h2>
+    <div class="xp">
+      <article>
+        <header><h3>Powertrain Test Engineer Co-op</h3><p class="co">Mercedes-Benz Research &amp; Development<span>Long Beach, CA | Jan - Jul 2026</span></p></header>
+        <p class="num"><b>8 hr to 30 min</b> to process the monitor data</p>
+        <ul>
+          <li>Built a Python + Azure Databricks tool for OBD II In-Use Monitor Performance Ratio data, replacing a slow Excel and desktop program process. Engineers pick from a menu and it runs the numbers. The tool is now used company-wide, including by colleagues in Germany.</li>
+          <li>Made Power BI dashboards so the powertrain team can track those metrics without asking for a report.</li>
+          <li>Checked an outside lab's emissions study: rebuilt their results in MATLAB and matched them on all 3 drive cycles, then built a dashboard the team can reuse on future studies.</li>
+          <li>Built a Power BI dashboard that compares vehicle quality survey results by trim, brand and competitor.</li>
+          <li>Added process flow and KPI tracking to the issue resolution team's dashboard.</li>
+          <li>Took OBD readouts on test vehicles and kept the data loggers calibrated, fixing hardware and software comms issues late in development.</li>
+        </ul>
+        <blockquote>&ldquo;He has been the best intern we've had in the past 10 years.&rdquo;<cite>Co-op evaluation, Mercedes-Benz R&amp;D North America</cite></blockquote>
+        <blockquote>&ldquo;Sam was an exceptional intern, he has a long bright career ahead of him.&rdquo;<cite>Co-op evaluation, Mercedes-Benz R&amp;D North America</cite></blockquote>
+      </article>
+      <article>
+        <header><h3>Vehicle Test Engineer Co-op, Brakes</h3><p class="co">Honda Automobile Development Center<span>Raymond, OH | Aug - Dec 2024</span></p></header>
+        <p class="num"><b>1 month early</b> on a new front caliper for the Pilot and Passport</p>
+        <ul>
+          <li>Swapped components to keep each brand's brake pedal feel while the new caliper went in.</li>
+          <li>Ran subjective and objective brake tests and tracked down mechanical issues along the way.</li>
+          <li>Prepped 3 prototype vehicles for test trips, including setting up and checking all the data acquisition.</li>
+        </ul>
+        <blockquote>&ldquo;He was able to learn quickly each software and hardware tool that we were using to test our development vehicles.&rdquo;<cite>Brake Performance Test Engineer, Honda</cite></blockquote>
+      </article>
+      <article>
+        <header><h3>Vehicle Test Engineer Co-op, Suspension</h3><p class="co">Honda Automobile Development Center<span>Raymond, OH | Jan - Apr 2024</span></p></header>
+        <p class="num"><b>4 hr a week</b> saved with a VBA tool that turns raw test data into graphs</p>
+        <ul>
+          <li>Tuned dampers and evaluated body motion at the limit for the 2026 Passport.</li>
+          <li>Tested the car with and without the rear stabilizer bar alongside a senior engineer, and wrote up cost vs. safety.</li>
+          <li>Earned a C Class license to test on the TRC proving grounds.</li>
+        </ul>
+      </article>
+      <article>
+        <header><h3>Specimen Technician</h3><p class="co">Mini Museum<span>Fairfax, VA | Jul 2022 - Aug 2023</span></p></header>
+        <ul>
+          <li>Brought CAD into the shop to cut specimen waste.</li>
+          <li>Prototyped new molds that fixed problems in production.</li>
+          <li>Part of a small team that made thousands of specimens on deadline.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS: one panel per year, newest first. Each panel lays out for however many projects it has
+       (1 = big card, 2 = side by side, 4 = 2 x 2; a "wide" card takes a whole row). Each card shows the short
+       version; tap it (or its More button) to open the full detail in <div class="more">. A card with no
+       <div class="more"> just has no button. Add a project by copying an <article class="pj"> into its year. -->
+  <section class="proj" id="projects" aria-label="Projects">
+    <div class="proj-head">
+      <h2>Projects</h2>
+      <div class="ctl"><button type="button" class="newer" aria-label="Newer year">&lsaquo;</button><button type="button" class="older" aria-label="Older year">&rsaquo;</button></div>
+    </div>
+    <div class="yrs" role="tablist" aria-label="Pick a year">
+      <button type="button" role="tab">2026</button><button type="button" role="tab">2025</button><button type="button" role="tab">2024</button><button type="button" role="tab">2023</button>
+    </div>
+    <p class="hint">Tap a project for the full story.</p>
+    <div class="ytrack" tabindex="0">
+
+      <section class="yr" data-year="2026">
+        <article class="pj wide">
+          <img src="baja_car.jpg" alt="Sam in the Bearcat Baja car, helmet, goggles and neck brace on" width="468" height="585">
+          <div class="txt">
+            <p class="meta">Baja SAE, Suspension Lead | 2026 - now</p>
+            <h3>2027 Baja suspension</h3>
+            <p class="stat"><b>10%</b> better front and rear kinematics, optimized in OptimumK</p>
+            <p class="sum">Leading the suspension for next year's car, wheels in.</p>
+            <div class="more">
+              <dl>
+                <dt>My part</dt><dd>Suspension lead. Geometry, custom uprights and hubs, spring and damper calcs, and a real test plan.</dd>
+                <dt>What's new</dt><dd>The 2027 car is rear drive only, so the front hubs are a fresh non-driven design on tapered roller bearings. I'm modeling the whole car myself, wheels in, starting from our 2025 parts.</dd>
+                <dt>Tools</dt><dd>OptimumK, SolidWorks, Bearcat Kin</dd>
+                <dt>Result so far</dt><dd>10% better front and rear kinematics than where we started, optimized in OptimumK.</dd>
+              </dl>
+            </div>
+            <button type="button" class="tog" aria-expanded="false">More</button>
+          </div>
+        </article>
+        <article class="pj">
+          <img src="kin_drive.jpg" alt="Bearcat Kin: the Baja car's arms and shocks moving over a rutted track" width="580" height="385">
+          <p class="meta">Baja SAE | 2026</p>
+          <h3>Bearcat Kin</h3>
+          <p class="stat"><b>5</b> layers of checks on every release</p>
+          <p class="sum">A browser suspension kinematics tool our team uses in place of OptimumK.</p>
+          <div class="more">
+            <dl>
+              <dt>What it does</dt><dd>Moves the car's suspension through its travel right in the browser, so anyone on the team can check a geometry change without a license seat.</dd>
+              <dt>My part</dt><dd>I set the requirements, run the checks and ship the releases.</dd>
+              <dt>Result</dt><dd>Every release passes 5 layers of checks before the team sees it.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <img src="modal.jpg" alt="Siemens NX mode shape of a free-free steel plate" width="720" height="480">
+          <p class="meta">MECH 5072C lab, team of 3 | Fall 2026</p>
+          <h3>Plate modal test</h3>
+          <p class="stat"><b>&lt;10%</b> off theory and NX on all 4 modes (plate 1)</p>
+          <p class="sum">Found the first natural frequencies and mode shapes of 3 hanging plates.</p>
+          <div class="more">
+            <dl>
+              <dt>Setup</dt><dd>Free-free plates: a stainless rectangle, an L-shaped aluminum plate, and a stainless plate with a cutout. Impact hammer with a force transducer, an accelerometer and a mic.</dd>
+              <dt>Compared to</dt><dd>Hand theory and a Siemens NX modal model of each plate.</dd>
+              <dt>Result</dt><dd>Plate 1 landed under 10% off theory and NX on all 4 modes, with the same bending and twisting shapes on both sensors. Plate 3 caught modes 3 to 6 instead of 1 to 4, but still lined up with NX.</dd>
+              <dt>Lesson</dt><dd>Our second day of data had acquisition problems, which showed how much clean data collection matters.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <img src="stirling.jpg" alt="Stirling engine test bench with thermocouple meters and an oscilloscope" width="720" height="480">
+          <p class="meta">MECH 5072C lab, team of 3 | Fall 2026</p>
+          <h3>Stirling engine</h3>
+          <p class="stat"><b>+29%</b> RPM at 7 V from insulating the base</p>
+          <p class="sum">Measured a beta Stirling engine and held it up against the ideal cycle.</p>
+          <div class="more">
+            <dl>
+              <dt>Model</dt><dd>MATLAB P-V loop for one revolution from the engine geometry and the ideal gas law, against the ideal Stirling cycle.</dd>
+              <dt>Test</dt><dd>Heater from 7 to 11.5 V, engine speed vs. plate temperature split, exposed vs. insulated base, then the engine flipped to run in reverse.</dd>
+              <dt>Result</dt><dd>Top run 183 RPM at a 70 F split. Speed leveled off past about 60 F. Modeled efficiency peaked at 0.76%, normal for a demo engine.</dd>
+              <dt>Next time</dt><dd>Lubricate it (the squeak was friction loss) and measure inside the expansion chamber, not just the plates.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+      </section>
+
+      <section class="yr" data-year="2025">
+        <article class="pj">
+          <img src="halfcar.jpg" alt="Half car model diagram: body, two wheels, driver on a seat spring" width="703" height="469">
+          <p class="meta">MECH 4081, team of 4 | Fall 2025</p>
+          <h3>Half car ride model</h3>
+          <p class="stat"><b>-53%</b> driver RMS displacement (3.4 to 1.6 mm)</p>
+          <p class="sum">Sedan half car with the driver on a seat spring, tuned for comfort.</p>
+          <div class="more">
+            <dl>
+              <dt>My part</dt><dd>Wrote the MATLAB model: 5 degrees of freedom (front and rear wheels, body bounce and pitch, driver), with Bode, pole-zero and impulse plots.</dd>
+              <dt>Tuning</dt><dd>Moved 8 parameters 10% each, one at a time. Lighter wheels, a stiffer front spring, a softer rear spring and a stiffer seat all helped.</dd>
+              <dt>Result</dt><dd>Driver RMS displacement over 30 s dropped from 3.4 mm to 1.6 mm.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <img src="wrx.jpg" alt="Black Subaru WRX on an open road, shot from ground level" width="720" height="480">
+          <p class="meta">MECH 3080, team of 4 | Spring 2025</p>
+          <h3>WRX quarter car</h3>
+          <p class="stat"><b>0.5</b> damping ratio: lowest peak acceleration without running out of travel</p>
+          <p class="sum">Speed bumps and rolling hills on a WRX quarter car model.</p>
+          <div class="more">
+            <dl>
+              <dt>My part</dt><dd>Equations of motion and all the MATLAB: transient, periodic, the advanced model and passenger comfort. Wrote up the results.</dd>
+              <dt>Pick</dt><dd>38 kN/m spring and 3,775 Ns/m damper on a 375 kg quarter car (natural frequency 10.07 rad/s).</dd>
+              <dt>Check</dt><dd>A 2 mass tire and body model changed the answer, so modeling the tire matters.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <div class="ph" aria-hidden="true"><b>Startup</b><span>heated + cooled shift knob</span></div>
+          <p class="meta">Startup, with one partner | Summer 2025</p>
+          <h3>Thermalshift</h3>
+          <p class="stat"><b>~10 F</b> below room temp from the first prototype</p>
+          <p class="sum">A shift knob that heats and cools itself with Peltier modules.</p>
+          <div class="more">
+            <dl>
+              <dt>The idea</dt><dd>Peltier modules in the knob, so it's warm on a winter morning and cool in summer.</dd>
+              <dt>My part</dt><dd>Wattage and heat calcs to see how hot and how cold the knob could get, then built prototypes to test it.</dd>
+              <dt>Result</dt><dd>The first prototype was rough, but it cooled about 10 F below room temperature.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+      </section>
+
+      <section class="yr" data-year="2024">
+        <article class="pj">
+          <img src="nx_shaft.jpg" alt="Siemens NX max shear stress plot on a tapered shaft" width="720" height="480">
+          <p class="meta">MECH 2030 Solid Mechanics, team of 4 | Summer 2024</p>
+          <h3>NX FEA vs. hand calcs</h3>
+          <p class="stat"><b>4</b> load cases run in NX and checked by hand</p>
+          <p class="sum">How close do hand calcs get to an NX simulation?</p>
+          <div class="more">
+            <dl>
+              <dt>My part</dt><dd>I ran every NX simulation: model the part, build the FEM with the right material and mesh, apply loads, solve, read stress and strain.</dd>
+              <dt>Team</dt><dd>Two teammates did the hand calcs and one wrote the report, then we compared stress, strain and stretch case by case.</dd>
+              <dt>Tools</dt><dd>Siemens NX</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <img src="kinematics.jpg" alt="Hand sketch of the train drive: wheel, connecting rod and piston" width="720" height="480">
+          <p class="meta">Kinematics, team of 4 | Summer 2024</p>
+          <h3>Train drive kinematics</h3>
+          <p class="sum">MATLAB model of how a steam train's piston and rods drive its wheels.</p>
+          <div class="more">
+            <dl>
+              <dt>How fast the train goes</dt><dd>Started from the train's acceleration and where it started, worked out its speed and position over time, and plotted both.</dd>
+              <dt>How the drive moves</dt><dd>Modeled how the piston pushes the connecting rod to turn the front wheel, and how fast each part speeds up over the first 2 turns of the wheel.</dd>
+              <dt>Tools</dt><dd>MATLAB</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+      </section>
+
+      <section class="yr" data-year="2023">
+        <article class="pj">
+          <img src="robot.jpg" alt="LEGO robot on tracks with a front lift arm" width="720" height="480">
+          <p class="meta">First year design, team of 4 | Spring 2023</p>
+          <h3>Tracked robot</h3>
+          <p class="stat"><b>4.4 / 5</b> on the first demo</p>
+          <p class="sum">LEGO robot run from Python.</p>
+          <div class="more">
+            <dl>
+              <dt>My part</dt><dd>Built the first version on wheels and a steel ball. Started the lift, then helped with the test plan once my build work was done.</dd>
+              <dt>Problem</dt><dd>The ball's friction threw off the gyro, so turns came out different every time. I swapped the wheels for tracks, and they worked much better.</dd>
+              <dt>Result</dt><dd>4.4 / 5 on the Subtask 1 demo.</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+        <article class="pj">
+          <div class="ph solar" role="img" aria-label="Bearcat Solar Car logo"></div>
+          <p class="meta">Bearcat Solar Car | 2023 - 2025</p>
+          <h3>Solar car chassis</h3>
+          <p class="stat"><b>Best Senior Design</b> capstone award</p>
+          <p class="sum">Chassis engineer on the solar car team.</p>
+          <div class="more">
+            <dl>
+              <dt>Chassis</dt><dd>Steel tube frame in Siemens NX, with the FEA stress points checked on a 4-post rig.</dd>
+              <dt>First term</dt><dd>On the 3 person mechanical team: worked from the ASC 2024 rules (size, 100 mm ground clearance, egress under 10 s, 5 point harness) and a catamaran layout with the driver up front and the battery in back.</dd>
+              <dt>Numbers</dt><dd>Weighed 4130 steel, 6061 and 3003 aluminum and carbon fiber against a $5,000 budget. Sized the car at 295.5 kg with a ~62 mph top speed (before aero drag).</dd>
+            </dl>
+          </div>
+          <button type="button" class="tog" aria-expanded="false">More</button>
+        </article>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="bay" id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <p class="school"><b>University of Cincinnati</b><i>B.S. Mechanical Engineering | Aug 2022 - May 2027</i></p>
+      <p>Cincinnatus Scholarship. Dean's List.</p>
+      <p class="sub">Coursework</p>
+      <p>Experimental Methods, Controls, Vibrations, Heat Transfer, Kinematics, Solid Mechanics, Statics, Measurements + Instrumentation, Circuits + Sensing</p>
+      <p class="sub">Outside engineering</p>
+      <p>Intro to Film final: how Ford v Ferrari uses real recorded engine and gearbox sound to put you in the driver's seat.</p>
+      <p class="sub">Teams</p>
+      <p>Bearcat Baja (suspension lead), Bearcat Solar Car, ASME BikeWorks (fixing donated bikes for people in Cincinnati)</p>
+      <p class="sub">Certs</p>
+      <p>C Class proving grounds license (TRC, 2024)</p>
+      <p>11 UC safety trainings (2026): hot work, electrical, power tools, compressed gases, flammable liquids, hazardous waste, oil spill (SPCC), PPE, noise, hazard communication, bloodborne pathogens</p>
+      <p>9 UC shop safety trainings (2023)</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="wall" aria-label="Skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>SolidWorks</li><li>Siemens NX</li><li>OptimumK</li><li>GD&amp;T</li>
+      <li>MATLAB / Simulink</li><li>Python</li><li>VBA</li><li>LabVIEW</li>
+      <li>Databricks</li><li>Power BI</li><li>CANape / CANalyzer</li><li>NI-DAQ</li><li>MDA</li>
+    </ul>
+  </section>
+
+  <footer>Sam Grove | <a href="mailto:samgrove003@gmail.com">samgrove003@gmail.com</a></footer>
+</main>
+<script>
+// Projects: one panel per year. Year buttons, arrows and swipe all move between years. The strip's height follows
+// the year on screen, so a 1 project year shrinks and a 4 project year grows.
+(() => {
+  const p = document.querySelector('.proj'), t = p.querySelector('.ytrack');
+  const yrs = [...t.querySelectorAll('.yr')], tabs = [...p.querySelectorAll('.yrs button')];
+  yrs.forEach(y => y.dataset.n = y.querySelectorAll('.pj:not(.wide)').length);
+  const at = () => Math.max(0, Math.min(yrs.length - 1, Math.round(t.scrollLeft / t.clientWidth)));
+  const fit = (i) => { t.style.height = yrs[i].offsetHeight + 'px'; };
+  const mark = () => { const i = at(); tabs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); fit(i); };
+  const go = (i) => { i = Math.max(0, Math.min(yrs.length - 1, i)); t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); tabs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); fit(i); };
+  tabs.forEach((b, k) => b.onclick = () => go(k));
+  p.querySelector('.newer').onclick = () => go(at() - 1);
+  p.querySelector('.older').onclick = () => go(at() + 1);
+  let q; t.addEventListener('scroll', () => { clearTimeout(q); q = setTimeout(mark, 80); }, { passive: true });
+  addEventListener('resize', () => { t.scrollLeft = at() * t.clientWidth; mark(); });
+  // refit when a year's height changes (pictures or fonts landing late)
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit(at())); yrs.forEach(y => ro.observe(y)); }
+  yrs.forEach(y => y.querySelectorAll('img').forEach(im => im.addEventListener('load', mark)));
+  mark();
+})();
+
+// Project cards: tap a card (or its More button) to open its full detail; tap again to close.
+// The strip's height follows through the ResizeObserver above.
+(() => {
+  document.querySelectorAll('.pj').forEach(c => {
+    const b = c.querySelector('.tog'); if (!b || !c.querySelector('.more')) return;
+    c.classList.add('can');
+    const flip = () => { const o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More'; };
+    c.addEventListener('click', e => { if (e.target.closest('a')) return; if (getSelection().toString()) return; flip(); });
+  });
+})();
+</script>
+<script>
+/* fox sprint: hover / tap the logo, and once on load (after the tab is visible). Nothing runs with reduced motion. */
+(function () {
+  var logo = document.querySelector('.logo');
+  if (!logo) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function go() {
+    if (still.matches || logo.classList.contains('go')) return;
+    logo.classList.add('go');
+  }
+  logo.addEventListener('animationend', function (e) { if (e.animationName === 'fx-sleep') logo.classList.remove('go'); });
+  logo.addEventListener('mouseenter', go);
+  logo.addEventListener('click', go);
+  function once() { setTimeout(go, 700); }
+  if (document.visibilityState === 'visible') once();
+  else document.addEventListener('visibilitychange', function v() {
+    if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', v); once(); }
+  });
+})();
+</script>
+</body>
+</html>
